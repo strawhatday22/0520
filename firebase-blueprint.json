@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Record": {
+      "title": "Record",
+      "description": "A single diary/journal record representing an daily entry with emotions, text, and optionally an uploaded image.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the journal entry in YYYY-MM-DD format."
+        },
+        "title": {
+          "type": "string",
+          "description": "Header or short title of the entry."
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["행복", "평온", "설렘", "감사", "피곤", "걱정", "슬픔", "화남"],
+          "description": "One of the 8 emotional states designated in the app."
+        },
+        "content": {
+          "type": "string",
+          "description": "The description, thoughts, and reflections of the day."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Storage URL of the uploaded image if any."
+        },
+        "imageName": {
+          "type": "string",
+          "description": "Original image filename."
+        },
+        "imagePath": {
+          "type": "string",
+          "description": "Internal location path of the image inside Storage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last edit."
+        }
+      },
+      "required": ["date", "title", "mood", "content"]
+    }
+  },
+  "firestore": {
+    "/records/{recordId}": {
+      "schema": "Record",
+      "description": "Collection of all journal entries."
+    }
+  }
+}

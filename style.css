@@ -1,0 +1,184 @@
+/* ==========================================
+   Professional Polish Design Theme Stylesheet
+   ========================================== */
+
+/* Noto Sans KR & Montserrat 웹 폰트 로드 */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* 컬러스키마 - Professional Polish */
+  --color-primary: #14b8a6;         /* 상큼하고 고급스러운 민트 teal-500 */
+  --color-primary-hover: #0d9488;   /* 짙고 깊이감 있는 민트 teal-600 */
+  --color-primary-light: #f0fdfa;   /* 부드러운 파스텔 민트 백그라운드 */
+  --color-primary-border: #ccfbf1;  /* 은은한 민트 테두리 */
+  --color-accent: #3b82f6;          /* 시원한 코발트 블루 */
+
+  /* 뉴트럴 톤 - Slate 기조 */
+  --color-bg: #f8fafc;              /* Slate-50: 한 눈에 들어오는 세련된 연회색 백그라운드 */
+  --color-card: #ffffff;            /* 밝고 투명도 있는 순백색 */
+  --color-text-main: #1e293b;       /* Slate-800: 피로감 없이 깊고 선명한 텍스트 */
+  --color-text-muted: #64748b;      /* Slate-500: 가볍고 서정적인 부가 설명 텍스트 */
+  --color-border: #e2e8f0;          /* Slate-200: 아주 얇고 미려한 경계 테두리 */
+
+  /* 타이포그래피 */
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: 'Montserrat', 'Noto Sans KR', sans-serif;
+}
+
+/* 1. 기본 마크업 리셋 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 2. 다이어리 헤더 데코 */
+.diary-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 3. 입력 필드 및 컨트롤러 스타일링 */
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-main);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+}
+
+/* 플레이스홀더 디자인 최적화 */
+.form-input::placeholder, .form-textarea::placeholder {
+  color: #a1a1aa;
+  font-weight: 300;
+}
+
+/* 4. 기분 아이 선택 버튼 그룹 */
+.mood-badge-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-card);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01);
+}
+
+.mood-badge-btn:hover {
+  border-color: rgba(20, 184, 166, 0.4);
+  background-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+.mood-badge-btn.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  box-shadow: 0 0 0 2px var(--color-primary) inset, 0 8px 16px rgba(20, 184, 166, 0.08);
+  transform: scale(1.03);
+}
+
+/* 5. 드롭존 업로드 컴포넌트 */
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.22rem 1.5rem;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  background-color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.03);
+}
+
+/* 6. 일기 카드 리스트 전문 효과 */
+.record-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.record-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  border-color: rgba(20, 184, 166, 0.25);
+}
+
+/* 7. 로더 디자인 */
+.loader {
+  border: 3.5px solid #e2e8f0;
+  border-top: 3.5px solid var(--color-primary);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 8. 기분별 색감 테마 - 화려하지 않고 차분한 프리미엄 수채화 패치 */
+.mood-happy { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }      /* 행복: 따사로운 앰버 */
+.mood-calm { background-color: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }       /* 평온: 보테니컬 민트 */
+.mood-excited { background-color: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }    /* 설렘: 포근한 로즈 */
+.mood-grateful { background-color: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }   /* 감사: 포근한 엘로우 */
+.mood-tired { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }      /* 피곤: 안개빛 그레이 */
+.mood-worried { background-color: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }    /* 걱정: 소프트 페리윙클 */
+.mood-sad { background-color: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }        /* 슬픔: 청량한 라벤더블루 */
+.mood-angry { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }      /* 화남: 부드러운 다홍색 */
+
+/* 9. 부드러운 페이드 인 */
+.fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 모달 및 반투명 래퍼 */
+.modal-overlay {
+  background-color: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
